@@ -1,0 +1,14 @@
+fastapi==0.115.0
+uvicorn==0.30.0
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+lightgbm==4.5.0
+xgboost==2.1.0
+catboost==1.2.5
+shap==0.45.1
+optuna==3.6.1
+plotly==5.22.0
+scipy==1.13.1
+imbalanced-learn==0.12.3
+python-multipart==0.0.9

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BUSINESS v5.0 — Autonomous Business Intelligence & AutoML Command System. From raw data to board-ready strategy in one execution.">
+    <title>BUSINESS v5.0 — Autonomous BI & AutoML</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <div class="top-bar-logo">
+                <div class="logo-icon">B</div>
+                <div>
+                    <h1>BUSINESS</h1>
+                </div>
+                <span class="version">v5.0</span>
+            </div>
+            <nav class="nav-tabs" id="navTabs">
+                <button class="nav-tab active" data-page="upload">Upload</button>
+                <button class="nav-tab" data-page="dashboard">Dashboard</button>
+                <button class="nav-tab" data-page="data-intel">Data Intel</button>
+                <button class="nav-tab" data-page="eda">Visualizations</button>
+                <button class="nav-tab" data-page="models">Models</button>
+                <button class="nav-tab" data-page="champion">Champion</button>
+                <button class="nav-tab" data-page="strategy">Strategy</button>
+                <button class="nav-tab" data-page="chat">Chat</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page active" id="page-upload">
+                <div class="upload-zone">
+                    <h2 class="upload-hero-title">Autonomous Intelligence</h2>
+                    <p class="upload-hero-subtitle">Upload your CSV. Get board-ready strategy. No configuration. No waiting. From raw data to actionable decisions in one execution.</p>
+                    <div class="upload-dropzone" id="dropzone">
+                        <div class="drop-icon">📊</div>
+                        <h3>Drop your CSV here</h3>
+                        <p>or click to browse — any business dataset</p>
+                        <input type="file" id="fileInput" accept=".csv">
+                    </div>
+                    <div class="upload-features">
+                        <div class="upload-feature"><span class="feat-dot"></span> Industry Auto-Detection</div>
+                        <div class="upload-feature"><span class="feat-dot"></span> 8+ ML Models</div>
+                        <div class="upload-feature"><span class="feat-dot"></span> Ensemble Architecture</div>
+                        <div class="upload-feature"><span class="feat-dot"></span> SHAP Explainability</div>
+                        <div class="upload-feature"><span class="feat-dot"></span> Strategic Recommendations</div>
+                    </div>
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-info">
+                            <span class="progress-stage" id="progressStage">Initializing...</span>
+                            <span class="progress-pct" id="progressPct">0%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+                        </div>
+                        <div class="stage-list" id="stageList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page-dashboard">
+                <h2 class="section-title">Executive Intelligence Dashboard</h2>
+                <p class="section-subtitle">Board-ready overview — the full story at a glance</p>
+                <div class="grid-4 mb-20" id="dashboardStats"></div>
+                <div class="grid-2 mb-20">
+                    <div class="card" id="dashboardContext"></div>
+                    <div class="card" id="dashboardQuality"></div>
+                </div>
+                <div class="card mb-20" id="dashboardExecutiveBrief"></div>
+            </div>
+
+            <div class="page" id="page-data-intel">
+                <h2 class="section-title">Data Intelligence Report</h2>
+                <p class="section-subtitle">Deep audit of data quality, structure, and business readiness</p>
+                <div class="grid-4 mb-20" id="qualityGauges"></div>
+                <div class="card mb-20" id="columnProfileTable"></div>
+                <div class="card mb-20" id="leakageWarnings"></div>
+                <div class="card mb-20" id="signalStrength"></div>
+                <div class="card mb-20" id="preprocessingLog"></div>
+            </div>
+
+            <div class="page" id="page-eda">
+                <h2 class="section-title">Visual Intelligence Gallery</h2>
+                <p class="section-subtitle">Every chart tells a strategic story — insight-first analytics</p>
+                <div id="edaCharts"></div>
+            </div>
+
+            <div class="page" id="page-models">
+                <h2 class="section-title">Model Competition Arena</h2>
+                <p class="section-subtitle">Full leaderboard with business value scoring</p>
+                <div class="card mb-20" id="modelLeaderboard"></div>
+                <div class="grid-2 mb-20">
+                    <div class="card" id="ensembleInfo"></div>
+                    <div class="card" id="hpoInfo"></div>
+                </div>
+                <div class="card mb-20" id="featureScorecard"></div>
+            </div>
+
+            <div class="page" id="page-champion">
+                <h2 class="section-title">Champion Model Intelligence</h2>
+                <p class="section-subtitle">Deep explainability for every stakeholder level</p>
+                <div id="championBanner" class="mb-20"></div>
+                <div class="grid-2 mb-20">
+                    <div class="card" id="championMetrics"></div>
+                    <div class="card" id="boardExplanation"></div>
+                </div>
+                <div id="importanceChart" class="mb-20"></div>
+                <div class="card mb-20" id="anomalyReport"></div>
+            </div>
+
+            <div class="page" id="page-strategy">
+                <h2 class="section-title">Strategic Intelligence Package</h2>
+                <p class="section-subtitle">McKinsey-grade recommendations with decision-ready detail</p>
+                <div class="card mb-20" id="driverHierarchy"></div>
+                <div class="card mb-20" id="segmentAnalysis"></div>
+                <div class="card mb-20" id="riskRegister"></div>
+                <div id="recommendations" class="mb-20"></div>
+                <div class="card mb-20" id="productionBlueprint"></div>
+            </div>
+
+            <div class="page" id="page-chat">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message assistant">
+                            <div class="chat-avatar">B</div>
+                            <div class="chat-bubble">
+                                Welcome to the BUSINESS Intelligence Console. Upload a dataset first, then ask me anything about your analysis — models, drivers, risks, recommendations, or data quality. I'll provide board-ready answers.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="chat-input-wrapper">
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Ask about your analysis — models, drivers, risks, recommendations..." />
+                            <button class="chat-send-btn" id="chatSendBtn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
