@@ -1,209 +1,187 @@
-# VelBot AI — Admissions Counselor 🎓🚀
+# BUSINESS v5.0 — Autonomous BI & AutoML Command System
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
-[![CrewAI](https://img.shields.io/badge/CrewAI-0.80+-FF4B4B.svg)](https://crewai.com)
-[![React 19](https://img.shields.io/badge/React-19.2+-61DAFB.svg)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.0+-646CFF.svg)](https://vitejs.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688.svg?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5.1-F7931E.svg?style=flat&logo=scikit-learn)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-2.1.0-239120.svg?style=flat)](https://xgboost.ai/)
+[![LightGBM](https://img.shields.io/badge/LightGBM-4.5.0-2D8CFF.svg?style=flat)](https://lightgbm.readthedocs.io/)
+[![CatBoost](https://img.shields.io/badge/CatBoost-1.2.5-FFCC00.svg?style=flat)](https://catboost.ai/)
+[![SHAP](https://img.shields.io/badge/SHAP-0.45.1-4B0082.svg?style=flat)](https://shap.readthedocs.io/)
 
-**VelBot AI** is a production-grade, hybrid-accelerated AI Admissions Counselor designed for **Vel Tech Multi Tech Engineering College**. It delivers real-time, context-aware, multilingual voice and text guidance to prospective students, leveraging a decoupled pre-processing pipeline, single-agent CrewAI orchestrations, Gemini-powered LLMs, and multi-tier semantic caching.
-
----
-
-## 🌟 Key Features
-
-* 🤖 **CrewAI Single-Agent Architecture:** Highly focused counselor agent executing targeted persuasion directives without pipeline bloat.
-* 🗣️ **Voice & Audio Integration:**
-  * **Speech-to-Text (STT):** Local high-accuracy transcription powered by [`faster-whisper`](https://github.com/SYSTRAN/faster-whisper).
-  * **Text-to-Speech (TTS):** Natural neural audio generation via [`edge-tts`](https://github.com/rany2/edge-tts) featuring expressive voices (`en-IN-NeerjaExpressive`, `ta-IN-Pallavi`), with fallback support.
-* 🌐 **Multilingual & Code-Switching Support:** Native handling for English, Tamil, and Tanglish (Tamil written in Latin script), with automatic translation into unified context.
-* ⚡ **Ultra-Fast Two-Tier Caching:**
-  * **L1 Exact Cache:** Instant response for exact query duplicates (~0 ms).
-  * **L2 Semantic Cache:** Cosine similarity search using `sentence-transformers` embeddings to avoid redundant LLM invocations.
-* 🎯 **Persuasion & Intent Engine:** Intelligent intent classification and dynamic persuasion directives (*Dream Building*, *Social Proof*, *FOMO*, *Relationship*).
-* ⚡ **Intel PyTorch Optimization:** Hardware-level thread cap and OpenMP runtime optimization (`intel_setup.py`) for low-latency CPU inferencing.
-* 🎨 **Modern React 19 Frontend:** Sleek, responsive web UI built with React 19, Vite, Lucide icons, and real-time audio playback controls.
+An enterprise-grade, fully autonomous Business Intelligence and AutoML platform designed to ingest raw dataset CSVs, automatically infer domain context, audit data quality, execute hyper-optimized model training with ensembling, generate Explainable AI (SHAP) breakdowns, detect anomalies, and produce executive strategic recommendations — all without requiring manual configuration.
 
 ---
 
-## 🏗️ System Architecture
+## 🌟 Key Capabilities
 
-VelBot utilizes a 13-stage decoupled pipeline designed for minimum latency and high precision:
+- 🤖 **Zero-Config Context Inference**: Automatically infers industry domain, target column, ML problem type (Classification/Regression), and primary business metric.
+- 🔍 **Deep Data Intelligence Audit**: Multi-dimensional quality scoring (Completeness, Consistency, Accuracy, Uniqueness), target leakage detection ($|r| > 0.95$), and signal strength ranking.
+- ⚡ **Autonomous Feature Engineering**: Dynamic ratio creation, log transformations for skewed variables, row-level statistical aggregations, variance thresholding, and mutual information ranking.
+- 🏆 **Multi-Model AutoML & Ensembling**: Dynamic model zoo execution (LightGBM, XGBoost, CatBoost, Random Forest, Extra Trees, SVM, MLP, Gradient Boosting) coupled with Optuna Bayesian hyperparameter optimization and Voting/Stacking Ensembles.
+- 🧠 **Explainable AI (SHAP & Feature Importance)**: Board-level model explainability with top driver impact analyses and decision rationales.
+- 🛡️ **Tri-Layer Anomaly Detection**: Isolation Forest, Local Outlier Factor (LOF), and statistical Z-score/IQR consensus anomaly identification.
+- 📊 **Strategic Intelligence Generator**: Synthesizes analysis into driver hierarchies, customer/data segmentations, opportunity matrices, 3-horizon strategic timelines, and production deployment blueprints.
+- 💬 **Conversational BI Interface**: Natural language Q&A engine powered by session analytical context.
 
+---
+
+## 🏗️ Architecture & Pipeline Flow
+
+The platform operates on a **Session-Scoped Async Pipeline Architecture** where each uploaded dataset spawns an independent, non-blocking execution thread managed by a sequential 10-stage Directed Acyclic Graph (DAG):
+
+```mermaid
+graph TD
+    A["CSV Upload<br/><b>POST /api/upload</b>"] -->|"pd.read_csv()"| B["Raw DataFrame"]
+    B --> C["<b>1. Context Engine</b><br/>Industry Fingerprinting & Target Detection"]
+    C --> D["<b>2. Data Intelligence Audit</b><br/>Quality Score & Leakage Check"]
+    D --> E["<b>3. Exploratory Data Analysis</b><br/>Distributions & Correlation Matrices"]
+    D --> F["<b>4. Intelligent Preprocessing</b><br/>Context Imputation & Frequency/OHE Encoding"]
+    F --> G["<b>5. Feature Engineering</b><br/>Ratio Creation & Mutual Info Pruning"]
+    G --> H["<b>6. AutoML Zoo & Ensemble</b><br/>Multi-Model Training & Optuna HPO"]
+    H --> I["<b>7. Model Evaluation</b><br/>Multi-Criteria Champion Scoring"]
+    H --> J["<b>8. Explainable AI</b><br/>SHAP Breakdown & Executive Summary"]
+    G --> K["<b>9. Anomaly Engine</b><br/>Isolation Forest + LOF Consensus"]
+    J & K & D --> L["<b>10. Strategic Intelligence</b><br/>McKinsey-Grade Executive Report"]
+    L --> M["<b>PipelineState Store</b><br/>In-Memory Session Map"]
+    M -->|"GET /api/results"| N["<b>Interactive Dashboard</b><br/>Dark-Themed SPA"]
 ```
-[ User Query (Text / Voice) ]
-            │
-            ▼
-┌──────────────────────────────────────┐
-│  FastAPI Backend (server/app.py)     │
-└──────────────────┬───────────────────┘
-                   │
-  1. Language Detection (English / Tamil / Tanglish)
-  2. Tamil/Tanglish ➔ English Translation (Gemini, cached)
-  3. Query Normalization & Intent Classification
-  4. Personalization & Name Extraction
-  5. Persuasion Strategy Selection
-                   │
-                   ▼
-     ┌───────────────────────────┐
-     │   L1 Exact Cache Lookup   ├────── (Hit: Instant Return ~0ms)
-     └─────────────┬─────────────┘
-                   │ Miss
-                   ▼
-     ┌───────────────────────────┐
-     │ L2 Semantic Cache Lookup  ├────── (Hit: Cosine Similarity ~30ms)
-     └─────────────┬─────────────┘
-                   │ Miss
-                   ▼
-  6. Domain Knowledge Routing
-  7. CrewAI Execution (Gemini LLM + Knowledge Retrieval Tools)
-  8. Write Response to L1 & L2 Caching Layers
-                   │
-                   ▼
-┌──────────────────────────────────────┐
-│ Edge-TTS Audio Generation (.mp3)     │
-└──────────────────┬───────────────────┘
-                   │
-                   ▼
-   [ Response (Text + Audio Stream) ]
-```
-
-Detailed architectural documentation is available at [`docs/architecture.md`](docs/architecture.md).
 
 ---
 
 ## 📁 Repository Structure
 
 ```
-Veltech_Bot/
-├── server/                    # FastAPI Backend & Core Engine
-│   ├── app.py                 # Application routes & pipeline orchestrator
-│   ├── config.py              # Global configuration & strategies
-│   ├── cache/                 # L1 Exact & L2 Semantic Cache implementations
-│   ├── crew/                  # CrewAI agents, tasks, and tool bindings
-│   ├── llm/                   # Gemini API wrapper & translation handlers
-│   ├── pipeline/              # Language detection, intent scoring & normalizer
-│   ├── rag/                   # Embeddings generator & knowledge base loaders
-│   ├── stt.py                 # Faster-Whisper Speech-to-Text handler
-│   ├── tts.py                 # Edge-TTS Text-to-Speech audio synthesizer
-│   └── thermal_monitor.py     # CPU thermal & resource monitoring background service
-├── frontend/                  # React 19 + Vite Frontend Web App
-│   ├── src/                   # React components & UI state management
-│   ├── public/                # Static assets & public resources
-│   ├── package.json           # Frontend dependency declarations
-│   └── vite.config.js         # Vite build configuration
-├── knowledge/                 # Admissions knowledge base (JSON records)
-├── docs/                      # Technical documentation
-│   ├── architecture.md        # System architecture deep dive
-│   └── setup.md               # Detailed installation & configuration guide
-├── main.py                    # Production server entry point
-├── run.py                     # Development server entry point (with auto-reload)
-├── intel_setup.py             # Intel hardware optimization initializer
-├── pyproject.toml             # Python dependencies & metadata (`uv` compatible)
-└── README.md                  # Project overview & documentation
+Auto-ML/
+├── app.py                     # FastAPI server, REST API endpoints, session router
+├── requirements.txt           # Python dependencies
+├── codebase_documentation.md  # Detailed technical architectural documentation
+├── task.md                    # Project build task roadmap & checklist
+├── test_concurrent.py        # Concurrency & session stress testing script
+├── engine/                    # Core AutoML & Analytics Modules
+│   ├── __init__.py
+│   ├── anomaly_engine.py      # Tri-layer anomaly detection algorithm
+│   ├── automl_engine.py       # Model zoo, cross-validation, ensembling, Optuna HPO
+│   ├── context_engine.py      # Domain inference, target detection, problem classification
+│   ├── data_audit.py          # Quality scoring, target leakage check, signal ranking
+│   ├── eda_engine.py          # Summary statistics, distributions, correlations
+│   ├── evaluation.py         # Business metric translation & champion scoring matrix
+│   ├── explainer.py           # SHAP tree/kernel explainer & natural language summaries
+│   ├── feature_engine.py      # Dynamic feature generation, transformation, MI filtering
+│   ├── pipeline.py            # Sequential pipeline orchestrator & Threaded State
+│   ├── preprocessor.py        # Imputation, frequency/one-hot encoding, class balancing
+│   └── strategist.py          # Executive report generator, timelines, & blueprints
+└── static/                    # Frontend SPA
+    ├── index.html             # Command center single-page layout
+    ├── index.css              # Glassmorphic dark design system & responsive styling
+    └── app.js                 # AJAX polling, Plotly chart rendering, UI state controller
 ```
 
 ---
 
-## 🛠️ Tech Stack
+## ⚙️ Core Engine Modules
 
-### **Backend & Core AI**
-* **Framework:** Python 3.10+, [FastAPI](https://fastapi.tiangolo.com/), [Uvicorn](https://www.uvicorn.org/)
-* **AI Agent Framework:** [CrewAI 0.80+](https://crewai.com)
-* **LLM Provider:** Google Gemini API (`google-genai`)
-* **Embeddings & Vector Search:** `sentence-transformers` (`all-MiniLM-L6-v2`), LanceDB, BM25 (`rank-bm25`)
-* **Voice Processing:** `faster-whisper` (STT), `edge-tts` (TTS)
-* **Package Manager:** [`uv`](https://github.com/astral-sh/uv)
-
-### **Frontend**
-* **Framework:** React 19, Vite
-* **UI & Styling:** Modern CSS, [Lucide React](https://lucide.dev/) icons, React Markdown
+| Module | Responsibilities | Key Outputs |
+| :--- | :--- | :--- |
+| **`context_engine.py`** | Scans dataset schema & values against 8 industry keyword dictionaries; auto-selects target column and ML task type. | Domain context, target column, task type (`classification`/`regression`). |
+| **`data_audit.py`** | Computes 4-dimension quality score (0-100), flags target leakage ($|r| > 0.95$), identifies column roles (ID, Target, Feature, Drop). | Data quality score, leakage warnings, column profiling breakdown. |
+| **`eda_engine.py`** | Calculates univariate statistics, correlation matrices, and feature-target relationship distributions. | Correlation heatmaps, target distribution stats, bivariate plot specs. |
+| **`preprocessor.py`** | Handles missing value imputation (median for skewed, mean for normal), adaptive encoding, and class imbalance checks. | Preprocessed feature matrices, encoding mapping manifests. |
+| **`feature_engine.py`** | Generates domain ratio features, row aggregates, log transforms, and computes Mutual Information importance. | Feature importance rankings, engineered feature matrix. |
+| **`automl_engine.py`** | Trains up to 10 ML models, builds soft/hard Voting Ensembles, and runs Optuna Bayesian tuning. | Leaderboard metrics, trained model artifacts, HPO trial logs. |
+| **`evaluation.py`** | Calculates weighted champion score across accuracy (35%), robustness (20%), explainability (20%), latency (10%), calibration (10%), maintenance (5%). | Champion model declaration, metric comparative matrices. |
+| **`explainer.py`** | Runs SHAP feature attribution and converts raw SHAP values into board-ready natural language explanations. | Global SHAP values, executive narrative summaries. |
+| **`anomaly_engine.py`** | Combines Isolation Forest, LOF, and Z-score/IQR methods to flag high-risk record anomalies. | Anomaly scores, risk classification distribution. |
+| **`strategist.py`** | Synthesizes all analytical outputs into McKinsey-style recommendations, horizon roadmap, and deployment blueprints. | Executive recommendation matrices, strategic roadmaps. |
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 Getting Started
 
 ### Prerequisites
-* **Python:** `>= 3.10`
-* **Node.js:** `>= 18.0` (for frontend development)
-* **Package Manager:** `uv` (`pip install uv`)
-* **Gemini API Key:** Obtainable from [Google AI Studio](https://aistudio.google.com/)
 
-### 1. Installation
+- Python 3.10 or higher
+- `pip` package manager
 
-Clone the repository and install backend dependencies:
+### 1. Clone & Setup Workspace
 
 ```bash
-git clone https://github.com/KishoreRam-M/Veltech_Bot.git
-cd Veltech_Bot
-
-# Install Python dependencies using uv
-uv sync
+cd "c:/Project Hub/Auto-ML"
 ```
 
-### 2. Environment Configuration
+### 2. Install Dependencies
 
-Create a `.env` file in the root directory:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-NUM_THREADS=4
-INTEROP_THREADS=2
-```
-
-### 3. Launching the Backend
-
-**Development Mode (Hot Reloading):**
-```bash
-python run.py
-```
-
-**Production Mode:**
-```bash
-python main.py
-```
-*The backend server will start at `http://localhost:8000`.*
-
-### 4. Launching the Frontend (Optional for standalone dev)
+Install the required Python packages specified in `requirements.txt`:
 
 ```bash
-cd frontend
-npm install
-npm run dev
+pip install -r requirements.txt
 ```
-*The frontend development server will start at `http://localhost:5173`.*
+
+### 3. Launch the Server
+
+Start the FastAPI application with Uvicorn:
+
+```bash
+uvicorn app:app --reload --host 0.0.0.0 --port 8000
+```
+
+Alternatively, run directly via Python:
+
+```bash
+python app.py
+```
+
+### 4. Access the Dashboard
+
+Open your web browser and navigate to:
+```
+http://localhost:8000
+```
 
 ---
 
-## 🔌 API Endpoints Reference
+## 📡 REST API Reference
 
-| Method | Endpoint | Description |
+| Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| `GET` | `/` | Serves the single-page web UI interface |
-| `GET` | `/api/health` | Health check status and service verification |
-| `POST` | `/api/chat` | Main REST chat endpoint (supports text query, session state & language pref) |
-| `POST` | `/api/stt` | Audio file upload endpoint for Speech-to-Text transcription |
-| `POST` | `/api/tts` | Text synthesis endpoint generating downloadable `.mp3` audio |
-| `WS` | `/ws/chat` | Real-time WebSocket connection for streaming chat sessions |
+| `POST /api/upload` | `POST` | Upload a raw `.csv` file. Initializes a multi-tenant session and launches pipeline on a daemon thread. |
+| `GET /api/status?session_id={id}` | `GET` | Polling endpoint for real-time pipeline execution progress, current stage, and elapsed time. |
+| `GET /api/results?session_id={id}` | `GET` | Retrieve complete analytical results, charts, leaderboard data, and strategic reports. |
+| `GET /api/stages` | `GET` | Retrieve the pipeline stage manifest and progress weights. |
+| `POST /api/chat` | `POST` | Query conversational BI interface against session findings. |
+
+### Example API Request (Upload CSV)
+
+```bash
+curl -X POST "http://localhost:8000/api/upload" \
+  -H "accept: application/json" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@your_dataset.csv"
+```
+
+**Response:**
+```json
+{
+  "message": "Pipeline started",
+  "session_id": "c1f7b8a0-3d92-4f1e-8e8e-123456789abc",
+  "filename": "your_dataset.csv",
+  "rows": 1000,
+  "columns": 15,
+  "stages": [...]
+}
+```
 
 ---
 
-## 📚 Documentation & Guides
+## 🧪 Testing & Verification
 
-* 🏗️ **[System Architecture](docs/architecture.md):** In-depth breakdown of the 13-stage execution pipeline, caching strategies, and domain router.
-* ⚙️ **[Setup & Installation Guide](docs/setup.md):** Complete guide to setting up environments, hardware tweaks, and production deployment.
-* 💻 **[Frontend README](frontend/README.md):** Component hierarchy and frontend development workflow.
+Run concurrent session validation to verify multi-tenant isolation and pipeline stability:
 
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/KishoreRam-M/Veltech_Bot/issues).
+```bash
+python test_concurrent.py
+```
 
 ---
 
-## 📜 License
+## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more details.
-
-*Built with ❤️ for Vel Tech Multi Tech Engineering College.*
+This project is licensed under the MIT License — see the repository files for details.
